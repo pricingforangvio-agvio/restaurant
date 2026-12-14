@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #24170F;
+  --color-espresso-deep: #1A100A;
+  --color-ivory: #F4E8D3;
+  --color-ivory-muted: #E9D9BE;
+  --color-vermilion: #8B281E;
+  --color-gold: #C49A54;
+  --color-gold-light: #DFBD7E;
+  --color-ink: #302117;
+  --color-cream: #FFF5E8;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-tamil: "Noto Sans Tamil", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #24170F;
+    color: #FFF5E8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #24170F;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1A100A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C49A54;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #DFBD7E;
+  }
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-tamil {
+  font-family: var(--font-tamil);
+}
+
+/* Subtle traditional temple / kolam hairline ornament */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(196, 154, 84, 0.55) 20%,
+    rgba(196, 154, 84, 0.9) 50%,
+    rgba(196, 154, 84, 0.55) 80%,
+    transparent 100%
+  );
+  height: 1px;
+}
+
+/* Subtle South Indian lattice pattern for dark hero/footer */
+.bg-temple-lattice {
+  background-image: radial-gradient(rgba(196, 154, 84, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(196, 154, 84, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Nav link underline animation */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #C49A54;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
